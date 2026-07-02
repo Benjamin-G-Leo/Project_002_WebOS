@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Full Screen Image</title>
+  <title>SpiderMan OS</title>
   <style>
     /* Remove default browser spacing */
     * {
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     /* Prevent scrollbars */
@@ -16,26 +17,45 @@
       overflow: hidden;
       height: 100%;
       background-color: #000; /* Fallback black color */
+      position: relative; /* Context for absolute positioning */
     }
 
     /* Force the image to cover the screen perfectly */
     .fullscreen-bg {
       width: 100vw;
       height: 100vh;
-            object-fit: cover;
+      object-fit: cover;
       object-position: center;
       display: block; /* Removes tiny bottom white gap */
+    }
+
+    /* Style the link and position it over the image */
+    .overlay-link {
+      position: absolute;
+      top: 5%;
+      left: 13%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      color: #fff;
+      background-color: rgba(28, 16, 16, 0.8); /* Spidey red with transparency */
+      padding: 12px 24px;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+
+    .overlay-link:hover {
+      background-color: rgba(0, 0, 0, 0.8); /* Turns black on hover */
     }
   </style>
 </head>
   <body>
     
+    <img src="https://wallpapers-clan.com/wp-content/uploads/2025/01/spider-man-red-city-silhouette-desktop-wallpaper-preview.jpg" alt="Spider-Man Silhouette" class="fullscreen-bg">
 
-
-     <img src ="https://wallpapers-clan.com/wp-content/uploads/2025/01/spider-man-red-city-silhouette-desktop-wallpaper-preview.jpg" alt="Windows Logo" class="fullscreen-bg">
-
-    <a href="https://en.wikipedia.org/wiki/Spider-Man" target="_blank">Click here to know who Spider-Man is</a>
+    <a href="https://en.wikipedia.org/wiki/Spider-Man" target="_blank" class="overlay-link">Click here to know who Spider-Man is !! </a>
     
   </body>
-
 </html>
