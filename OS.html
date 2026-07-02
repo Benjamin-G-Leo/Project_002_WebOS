@@ -1,13 +1,38 @@
 <!DOCTYPE html>
 <html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Screen Image</title>
+  <style>
+    /* Remove default browser spacing */
+    * {
+      margin: 0;
+      padding: 0;
+    }
 
+    /* Prevent scrollbars */
+    html, body {
+      overflow: hidden;
+      height: 100%;
+      background-color: #000; /* Fallback black color */
+    }
+
+    /* Force the image to cover the screen perfectly */
+    .fullscreen-bg {
+      width: 100vw;
+      height: 100vh;
+            object-fit: cover;
+      object-position: center;
+      display: block; /* Removes tiny bottom white gap */
+    }
+  </style>
+</head>
   <body>
     
-    <h1>Welcome to my OS!!</h1>
 
-     <p>Hello, World!</p>
 
-     <img src ="https://wallpapers-clan.com/wp-content/uploads/2025/01/spider-man-red-city-silhouette-desktop-wallpaper-preview.jpg" alt="Windows Logo" width="200" height="200">
+     <img src ="https://wallpapers-clan.com/wp-content/uploads/2025/01/spider-man-red-city-silhouette-desktop-wallpaper-preview.jpg" alt="Windows Logo" class="fullscreen-bg">
 
     <a href="https://en.wikipedia.org/wiki/Spider-Man" target="_blank">Click here to know who Spider-Man is</a>
     
