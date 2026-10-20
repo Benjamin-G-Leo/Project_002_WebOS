@@ -1,61 +1,420 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SpiderMan OS</title>
-  <style>
-    /* Remove default browser spacing */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Verse Cyber-Terminal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
 
-    /* Prevent scrollbars */
-    html, body {
-      overflow: hidden;
-      height: 100%;
-      background-color: #000; /* Fallback black color */
-      position: relative; /* Context for absolute positioning */
-    }
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background-image: url('https://wallpapers-clan.com/wp-content/uploads/2025/01/spider-man-red-city-silhouette-desktop-wallpaper-preview.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
 
-    /* Force the image to cover the screen perfectly */
-    .fullscreen-bg {
-      width: 100vw;
-      height: 100vh;
-      object-fit: cover;
-      object-position: center;
-      display: block; /* Removes tiny bottom white gap */
-    }
+        .terminal-text {
+            font-family: 'Share Tech Mono', monospace;
+        }
 
-    /* Style the link and position it over the image */
-    .overlay-link {
-      position: absolute;
-      top: 5%;
-      left: 13%;
-      transform: translate(-50%, -50%);
-      z-index: 10;
-      color: #fff;
-      background-color: rgba(28, 16, 16, 0.8); /* Spidey red with transparency */
-      padding: 12px 24px;
-      text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-weight: bold;
-      border-radius: 5px;    
-      transition: background 0.3s ease;
-    }
+        /* Cyber Glassmorphism Base */
+        .cyber-glass {
+            background: rgba(10, 10, 18, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.3s ease;
+        }
 
-    .overlay-link:hover {
-      background-color: rgba(0, 0, 0, 0.8); /* Turns black on hover */
-    }
-  </style>
+        .cyber-glass:hover {
+            border-color: rgba(0, 240, 255, 0.4);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        /* Custom Neon Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            height: 6px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #00f0ff;
+            cursor: pointer;
+            box-shadow: 0 0 8px #00f0ff;
+        }
+
+        /* Overdrive Pulsing Glow Animation */
+        @keyframes overdrivePulse {
+            0% {
+                border-color: rgba(239, 68, 68, 0.4);
+                box-shadow: 0 0 10px rgba(239, 68, 68, 0.3), inset 0 0 10px rgba(239, 68, 68, 0.1);
+            }
+            50% {
+                border-color: rgba(239, 68, 68, 1);
+                box-shadow: 0 0 25px rgba(239, 68, 68, 0.8), inset 0 0 20px rgba(239, 68, 68, 0.3);
+            }
+            100% {
+                border-color: rgba(239, 68, 68, 0.4);
+                box-shadow: 0 0 10px rgba(239, 68, 68, 0.3), inset 0 0 10px rgba(239, 68, 68, 0.1);
+            }
+        }
+
+        .overdrive-active {
+            animation: overdrivePulse 1.5s infinite ease-in-out !important;
+            background: rgba(30, 10, 15, 0.6) !important;
+        }
+
+        /* Custom Scrollbar for Terminal Feed */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(168, 85, 247, 0.5);
+            border-radius: 2px;
+        }
+    </style>
 </head>
-  <body>
-    
-    <img src="https://wallpapers-clan.com/wp-content/uploads/2025/01/spider-man-red-city-silhouette-desktop-wallpaper-preview.jpg" alt="Spider-Man Silhouette" class="fullscreen-bg">
+<body class="min-h-screen text-gray-100 flex flex-col justify-between p-4 md:p-8 bg-black/40">
 
-    <a href="https://en.wikipedia.org/wiki/Spider-Man" target="_blank" class="overlay-link">Click here to know who Spider-Man is !! </a>
-    
-  </body>
+    <!-- Header HUD -->
+    <header class="w-full max-w-7xl mx-auto mb-6 flex flex-col sm:flex-row justify-between items-center p-4 cyber-glass rounded-xl border-l-4 border-l-[#00f0ff]">
+        <div>
+            <h1 class="text-xl md:text-2xl font-black tracking-widest text-[#00f0ff] drop-shadow-[0_0_8px_#00f0ff]">SPIDER-NET // OS_V4.2</h1>
+            <p class="text-xs text-purple-400 font-bold uppercase tracking-wider">Miles_M.Terminal // Sector 7G</p>
+        </div>
+        <div class="text-right mt-2 sm:mt-0 terminal-text text-sm text-red-400 font-bold">
+            SYS_STATUS: <span class="text-green-400 animate-pulse">ONLINE</span> // COORD: 40.7128° N, 74.0060° W
+        </div>
+    </header>
+
+    <!-- Main Bento Grid -->
+    <main class="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr flex-grow">
+        
+        <!-- 1. Web-Shooter Telemetry Widget (Spans 2 columns on desktop) -->
+        <section id="web-shooter-card" class="cyber-glass rounded-2xl p-6 flex flex-col justify-between md:col-span-2 border-t-2 border-t-[#00f0ff]">
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-sm font-bold tracking-wider text-gray-400 uppercase flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#00f0ff] animate-ping"></span> Web-Shooter Telemetry
+                    </h2>
+                    <!-- Cyber Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer select-none">
+                        <input type="checkbox" id="overdrive-toggle" class="sr-only peer">
+                        <span class="text-xs font-bold mr-2 text-gray-400 peer-checked:text-red-400 transition-colors">OVERDRIVE</span>
+                        <div class="w-11 h-6 bg-gray-700/60 border border-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[92px] after:bg-gray-400 peer-checked:after:bg-red-500 after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-red-950/80 peer-checked:border-red-500"></div>
+                    </label>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
+                    <!-- Fluid Level Fluid Slider -->
+                    <div class="bg-black/20 p-4 rounded-xl border border-gray-800">
+                        <div class="flex justify-between text-xs font-bold mb-2">
+                            <span class="text-[#00f0ff]">WEB-FLUID RESERVE</span>
+                            <span id="fluid-val" class="terminal-text text-[#00f0ff]">85%</span>
+                        </div>
+                        <input type="range" id="fluid-slider" min="0" max="100" value="85" class="w-full accent-[#00f0ff]">
+                        <p class="text-[10px] text-gray-500 mt-2 font-mono">Cartridge Type: Synthetic Web-Formula Mark III</p>
+                    </div>
+
+                    <!-- Pressure / PSI Slider -->
+                    <div class="bg-black/20 p-4 rounded-xl border border-gray-800">
+                        <div class="flex justify-between text-xs font-bold mb-2">
+                            <span class="text-purple-400">EJECTION PRESSURE</span>
+                            <span id="psi-val" class="terminal-text text-purple-400">3200 PSI</span>
+                        </div>
+                        <input type="range" id="psi-slider" min="0" max="5000" value="3200" class="w-full accent-purple-500">
+                        <p class="text-[10px] text-gray-500 mt-2 font-mono">Nozzle Configuration: Cross-Linked Micro-Vent</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-gray-800/60 flex justify-between items-center text-xs font-mono text-gray-400">
+                <div>MODE: <span id="telemetry-mode" class="text-[#00f0ff] font-bold">STANDARD_TETHER</span></div>
+                <div id="telemetry-warning" class="text-gray-500">SYSTEM STABLE</div>
+            </div>
+        </section>
+
+        <!-- 2. Spidey-Sense Radar Canvas Component -->
+        <section id="radar-card" class="cyber-glass rounded-2xl p-6 flex flex-col items-center justify-between border-t-2 border-t-red-500">
+            <div class="w-full flex justify-between items-center mb-2">
+                <h2 class="text-sm font-bold tracking-wider text-gray-400 uppercase">Spidey-Sense Radar</h2>
+                <span id="radar-status" class="text-[10px] px-2 py-0.5 rounded border border-green-500/30 bg-green-950/20 text-green-400 font-mono">SECURE</span>
+            </div>
+            
+            <!-- Radar Canvas Grid Container -->
+            <div class="relative w-full aspect-square max-w-[200px] flex items-center justify-center my-2">
+                <canvas id="radarCanvas" width="200" height="200" class="w-full h-full cursor-crosshair"></canvas>
+            </div>
+
+            <div class="w-full text-center text-[11px] font-mono text-gray-400 border-t border-gray-800/60 pt-3">
+                Proximity Threat Index: <span id="threat-level" class="text-green-400 font-bold">0.02%</span>
+            </div>
+        </section>
+
+        <!-- 3. Spider-Bots Network Chart Component -->
+        <section class="cyber-glass rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-purple-500">
+            <div>
+                <h2 class="text-sm font-bold tracking-wider text-gray-400 uppercase mb-4 flex justify-between items-center">
+                    <span>Spider-Bot Network</span>
+                    <span class="terminal-text text-xs text-purple-400">ACTIVE: 3/3</span>
+                </h2>
+                
+                <!-- Dynamic Progress Bars -->
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs font-mono mb-1">
+                            <span class="text-gray-300">Bot_01 (Manhattan)</span>
+                            <span id="bot1-val" class="text-[#00f0ff]">94%</span>
+                        </div>
+                        <div class="w-full bg-gray-900/60 h-2 rounded-full overflow-hidden border border-gray-800">
+                            <div id="bot1-bar" class="bg-gradient-to-r from-[#00f0ff] to-blue-600 h-full transition-all duration-500" style="width: 94%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-mono mb-1">
+                            <span class="text-gray-300">Bot_02 (Brooklyn)</span>
+                            <span id="bot2-val" class="text-purple-400">78%</span>
+                        </div>
+                        <div class="w-full bg-gray-900/60 h-2 rounded-full overflow-hidden border border-gray-800">
+                            <div id="bot2-bar" class="bg-gradient-to-r from-purple-400 to-purple-700 h-full transition-all duration-500" style="width: 78%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-mono mb-1">
+                            <span class="text-gray-300">Bot_03 (Queens)</span>
+                            <span id="bot3-val" class="text-red-400">61%</span>
+                        </div>
+                        <div class="w-full bg-gray-900/60 h-2 rounded-full overflow-hidden border border-gray-800">
+                            <div id="bot3-bar" class="bg-gradient-to-r from-red-400 to-red-700 h-full transition-all duration-500" style="width: 61%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-800/60 text-[11px] font-mono text-gray-400">
+                Uplink: <span class="text-green-400">ENCRYPTED</span> // Battery drain nominal
+            </div>
+        </section>
+
+        <!-- 4. Terminal Feed (Spans 2 columns on desktop) -->
+        <section class="cyber-glass rounded-2xl p-6 flex flex-col md:col-span-2 border-t-2 border-t-green-500">
+            <h2 class="text-sm font-bold tracking-wider text-gray-400 uppercase mb-3 flex justify-between items-center">
+                <span>Terminal Feed</span>
+                <span id="clock" class="terminal-text text-xs text-green-400">--:--:--</span>
+            </h2>
+            <ul id="terminal-feed" class="terminal-text text-xs text-green-300/90 space-y-1 h-40 overflow-y-auto custom-scroll pr-2"></ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-7xl mx-auto mt-6 p-3 cyber-glass rounded-xl flex flex-col sm:flex-row justify-between items-center gap-2 text-xs font-mono text-gray-400">
+        <span>SPIDER-NET // Built by Ben</span>
+        <a href="https://en.wikipedia.org/wiki/Spider-Man" target="_blank" rel="noopener noreferrer" class="text-[#00f0ff] hover:text-red-400 transition-colors">Who is Spider-Man? &rarr;</a>
+    </footer>
+
+    <script>
+        // ---------- Helpers ----------
+        const $ = (id) => document.getElementById(id);
+        const rand = (min, max) => Math.random() * (max - min) + min;
+
+        const feed = $('terminal-feed');
+        function log(message, color = 'text-green-300/90') {
+            const time = new Date().toLocaleTimeString([], { hour12: false });
+            const line = document.createElement('li');
+            line.className = color;
+            line.textContent = `[${time}] ${message}`;
+            feed.appendChild(line);
+            while (feed.children.length > 50) feed.removeChild(feed.firstChild); // keep the feed short
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        // ---------- Clock ----------
+        function updateClock() {
+            $('clock').textContent = new Date().toLocaleTimeString([], { hour12: false });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ---------- Web-Shooter Telemetry ----------
+        const fluidSlider = $('fluid-slider');
+        const psiSlider = $('psi-slider');
+        const overdriveToggle = $('overdrive-toggle');
+
+        function updateTelemetry() {
+            const fluid = Number(fluidSlider.value);
+            const psi = Number(psiSlider.value);
+            $('fluid-val').textContent = `${fluid}%`;
+            $('psi-val').textContent = `${psi} PSI`;
+
+            const warning = $('telemetry-warning');
+            if (fluid < 20) {
+                warning.textContent = 'LOW FLUID - RELOAD CARTRIDGE';
+                warning.className = 'text-red-400 font-bold animate-pulse';
+            } else if (psi > 4500) {
+                warning.textContent = 'PRESSURE CRITICAL';
+                warning.className = 'text-yellow-400 font-bold';
+            } else {
+                warning.textContent = 'SYSTEM STABLE';
+                warning.className = 'text-gray-500';
+            }
+        }
+
+        fluidSlider.addEventListener('input', updateTelemetry);
+        psiSlider.addEventListener('input', updateTelemetry);
+        fluidSlider.addEventListener('change', () => log(`Web-fluid reserve set to ${fluidSlider.value}%`));
+        psiSlider.addEventListener('change', () => log(`Ejection pressure set to ${psiSlider.value} PSI`, 'text-purple-300'));
+
+        overdriveToggle.addEventListener('change', () => {
+            const on = overdriveToggle.checked;
+            $('web-shooter-card').classList.toggle('overdrive-active', on);
+            const mode = $('telemetry-mode');
+            mode.textContent = on ? 'OVERDRIVE_BURST' : 'STANDARD_TETHER';
+            mode.className = on ? 'text-red-400 font-bold' : 'text-[#00f0ff] font-bold';
+            log(on ? 'OVERDRIVE ENGAGED - nozzle limits disabled' : 'Overdrive disengaged - standard tether mode', on ? 'text-red-400' : 'text-green-300/90');
+        });
+
+        updateTelemetry();
+
+        // ---------- Spidey-Sense Radar ----------
+        const canvas = $('radarCanvas');
+        const ctx = canvas.getContext('2d');
+        const size = canvas.width;
+        const center = size / 2;
+        const radius = center - 6;
+        let sweepAngle = 0;
+        let blips = [];
+
+        function spawnBlip(x, y) {
+            blips.push({ x, y, life: 1 });
+        }
+
+        // Click the radar to drop a threat blip
+        canvas.addEventListener('click', (event) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = (event.clientX - rect.left) * (size / rect.width);
+            const y = (event.clientY - rect.top) * (size / rect.height);
+            if (Math.hypot(x - center, y - center) <= radius) {
+                spawnBlip(x, y);
+                log('Manual threat marker placed on radar', 'text-red-400');
+                updateThreatLevel();
+            }
+        });
+
+        function drawRadar() {
+            ctx.clearRect(0, 0, size, size);
+
+            // Rings and crosshair
+            ctx.strokeStyle = 'rgba(0, 240, 255, 0.25)';
+            ctx.lineWidth = 1;
+            for (let r = radius / 3; r <= radius + 1; r += radius / 3) {
+                ctx.beginPath();
+                ctx.arc(center, center, r, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            ctx.beginPath();
+            ctx.moveTo(center - radius, center); ctx.lineTo(center + radius, center);
+            ctx.moveTo(center, center - radius); ctx.lineTo(center, center + radius);
+            ctx.stroke();
+
+            // Sweep beam with a fading trail
+            for (let i = 0; i < 30; i++) {
+                const angle = sweepAngle - i * 0.02;
+                ctx.strokeStyle = `rgba(239, 68, 68, ${0.6 * (1 - i / 30)})`;
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.lineTo(center + Math.cos(angle) * radius, center + Math.sin(angle) * radius);
+                ctx.stroke();
+            }
+
+            // Threat blips fade out over time
+            blips.forEach((b) => {
+                ctx.fillStyle = `rgba(239, 68, 68, ${b.life})`;
+                ctx.shadowColor = '#ef4444';
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, 4, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                b.life -= 0.004;
+            });
+            blips = blips.filter((b) => b.life > 0);
+
+            sweepAngle += 0.03;
+            requestAnimationFrame(drawRadar);
+        }
+
+        function updateThreatLevel() {
+            const threat = Math.min(99.99, blips.length * 12.5 + rand(0, 3));
+            const level = $('threat-level');
+            const status = $('radar-status');
+            level.textContent = `${threat.toFixed(2)}%`;
+            if (threat > 40) {
+                level.className = 'text-red-400 font-bold';
+                status.textContent = 'DANGER';
+                status.className = 'text-[10px] px-2 py-0.5 rounded border border-red-500/40 bg-red-950/30 text-red-400 font-mono animate-pulse';
+            } else if (threat > 15) {
+                level.className = 'text-yellow-400 font-bold';
+                status.textContent = 'TINGLING';
+                status.className = 'text-[10px] px-2 py-0.5 rounded border border-yellow-500/40 bg-yellow-950/20 text-yellow-400 font-mono';
+            } else {
+                level.className = 'text-green-400 font-bold';
+                status.textContent = 'SECURE';
+                status.className = 'text-[10px] px-2 py-0.5 rounded border border-green-500/30 bg-green-950/20 text-green-400 font-mono';
+            }
+        }
+
+        // Random threats appear now and then
+        setInterval(() => {
+            if (Math.random() < 0.35) {
+                const angle = rand(0, Math.PI * 2);
+                const dist = rand(radius * 0.2, radius * 0.9);
+                spawnBlip(center + Math.cos(angle) * dist, center + Math.sin(angle) * dist);
+                log('Spidey-sense: movement detected', 'text-red-300');
+            }
+            updateThreatLevel();
+        }, 2000);
+
+        drawRadar();
+        updateThreatLevel();
+
+        // ---------- Spider-Bot Network ----------
+        const bots = [
+            { name: 'Bot_01', value: 94 },
+            { name: 'Bot_02', value: 78 },
+            { name: 'Bot_03', value: 61 },
+        ];
+
+        setInterval(() => {
+            bots.forEach((bot, i) => {
+                bot.value = Math.round(Math.min(100, Math.max(5, bot.value + rand(-6, 6))));
+                $(`bot${i + 1}-val`).textContent = `${bot.value}%`;
+                $(`bot${i + 1}-bar`).style.width = `${bot.value}%`;
+                if (bot.value < 15) log(`${bot.name} signal weak (${bot.value}%)`, 'text-yellow-300');
+            });
+        }, 3000);
+
+        // ---------- Boot sequence ----------
+        ['Booting SPIDER-NET OS_V4.2...', 'Web-shooters linked', 'Spider-Bots online: 3/3', 'All systems nominal. Welcome back, Miles.']
+            .forEach((msg, i) => setTimeout(() => log(msg), i * 400));
+    </script>
+</body>
 </html>
