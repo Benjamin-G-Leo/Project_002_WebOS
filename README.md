@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/icon.svg" width="88" alt="Terminal window with a radar">
+
 # SPIDER-NET // WebOS
 
 **A Spider-Verse "operating system" dashboard in a single HTML file.<br>My first HTML project.**
@@ -9,7 +11,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-no_framework-F7DF1E?logo=javascript&logoColor=black)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22A06B)](LICENSE)
 
-[**Widgets**](#widgets) · [**Run it**](#run-it) · [**How it's built**](#how-its-built)
+[**Widgets**](#widgets) · [**Run it**](#run-it) · [**How it works**](#how-it-works) · [**The logic**](#the-logic)
 
 <img src="docs/screenshots/dashboard.jpg" width="820" alt="The SPIDER-NET dashboard: telemetry, radar, Spider-Bot network and terminal feed">
 
@@ -39,14 +41,47 @@ open OS.html
 `open` is for macOS. On other systems, double-click `OS.html`. There's nothing to install, but you need an internet
 connection for the styles, fonts and background image.
 
-## How it's built
+## How it works
 
-Everything is in [`OS.html`](OS.html):
+```mermaid
+flowchart LR
+  U["You<br/>sliders, switch, clicks"] --> W["Widgets"]
+  T["Timers<br/>every 1, 2 and 3 seconds"] --> W
+  W --> S["Update the screen"]
+  W -->|"log()"| F["Terminal feed"]
+```
 
-- **Layout:** a Tailwind CSS grid of frosted-glass cards that stacks on small screens
-- **Radar:** drawn on an HTML canvas
-- **Behaviour:** plain JavaScript, with one commented section per widget
-- **Fonts:** Orbitron and Share Tech Mono
+There's no server and nothing is saved. Widgets react to you or to a timer, update themselves, and report to the feed.
+
+## The logic
+
+| Widget | How it decides |
+|---|---|
+| **Telemetry** | Below 20% fluid it warns you to reload. Above 4,500 PSI it says the pressure is critical. Otherwise it's stable. |
+| **Radar** | Every 2 seconds there's a 35% chance of a new threat, which slowly fades. Each one adds 12.5 points to the threat level. |
+| **Threat badge** | *Secure* up to 15%, *Tingling* above that, and *Danger* above 40% |
+| **Spider-Bots** | Every 3 seconds each signal drifts by up to 6 points, staying between 5 and 100. Below 15% it logs a warning. |
+| **Terminal feed** | Adds the time to each message and keeps the latest 50 |
+
+**Drawing the radar.** The browser redraws it for every frame: clear it, draw the rings, draw 30 fading lines for the sweep,
+then draw the threats a little fainter than before.
+
+## Why these tools
+
+| Technology | What it does here | Why it fits |
+|---|---|---|
+| **HTML** | The page and its widgets | The best place to start learning the web; it opens in any browser |
+| **Tailwind CSS** | Layout and colours | Loads from a link, so there's nothing to install or build |
+| **Custom CSS** | Frosted glass, sliders and the Overdrive pulse | Covers the effects Tailwind doesn't |
+| **JavaScript** | Makes the widgets work | Built into the browser, so no framework is needed |
+| **Canvas** | The radar | Suited to a picture that's redrawn constantly |
+
+## What each file does
+
+| File | What it does |
+|---|---|
+| [`OS.html`](OS.html) | The whole project. Styles are at the top, the widgets in the middle, and the script at the bottom, in this order: helpers, clock, telemetry, radar, Spider-Bots and boot messages. |
+| [`LICENSE`](LICENSE) | MIT License |
 
 ## License
 

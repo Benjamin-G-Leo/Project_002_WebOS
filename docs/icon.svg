@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Terminal window with a radar">
+  <rect width="64" height="64" rx="16" fill="#B3121F"/>
+  <rect x="9" y="13" width="46" height="38" rx="5" fill="#0A0A12"/><path d="M9 21.500h46" stroke="#00F0FF" stroke-width="1.800"/>
+  <circle cx="14.500" cy="17.300" r="1.600" fill="#EF4444"/><circle cx="19.500" cy="17.300" r="1.600" fill="#A855F7"/><circle cx="24.500" cy="17.300" r="1.600" fill="#00F0FF"/>
+  <path d="M15 29l5 4-5 4M23 38h5" fill="none" stroke="#00F0FF" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#00F0FF" stroke-width="1.600"><circle cx="42" cy="36" r="9.500"/><circle cx="42" cy="36" r="4.500" opacity=".6"/></g><path d="M42 36l6.500-6.500" stroke="#EF4444" stroke-width="2.400" stroke-linecap="round"/><circle cx="38" cy="33" r="1.800" fill="#EF4444"/>
+</svg>
