@@ -9,7 +9,7 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-CDN-06B6D4?logo=tailwindcss&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-no_framework-F7DF1E?logo=javascript&logoColor=black)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22A06B)](LICENSE)
+[![License: all rights reserved](https://img.shields.io/badge/License-All_rights_reserved-6B7280)](LICENSE)
 
 [**Widgets**](#widgets) · [**Run it**](#run-it) · [**How it works**](#how-it-works) · [**The logic**](#the-logic)
 
@@ -81,11 +81,14 @@ then draw the threats a little fainter than before.
 | File | What it does |
 |---|---|
 | [`OS.html`](OS.html) | The whole project. Styles are at the top, the widgets in the middle, and the script at the bottom, in this order: helpers, clock, telemetry, radar, Spider-Bots and boot messages. |
-| [`LICENSE`](LICENSE) | MIT License |
+| [`LICENSE`](LICENSE) | Terms of use: all rights reserved |
 
 ## License
 
-[MIT](LICENSE). A fan project, not affiliated with Marvel or Sony.
+**All rights reserved.** You're welcome to read the code, but you may not copy, reuse, modify or deploy it without written
+permission. See [LICENSE](LICENSE).
+
+A fan project, not affiliated with Marvel or Sony.
 
 ---
 
